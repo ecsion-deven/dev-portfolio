@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dev | Full-Stack & Backend Engineer</title>
+
+<!-- Tailwind -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent1: #7c3aed; /* purple */
+    --accent2: #06b6d4; /* teal */
+    --accent3: #f97316; /* orange */
+    --accent4: #10b981; /* emerald */
+    --bg-dark: #0b1020;
+    --bg-light: #f8fafc;
+    --text-dark: #1e293b;
+    --text-light: #f1f5f9;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Full animated gradient background with soft shapes */
+  body{
+    margin:0;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 6%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.08), transparent 8%),
+                linear-gradient(180deg, #071028 0%, #071526 50%, #0b1020 100%);
+    color: #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+    overflow-x:hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+
+  /* Light mode */
+  body.light-mode {
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent 6%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.06), transparent 8%),
+                linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+    color: var(--text-dark);
+  }
+
+  body.light-mode .hero-card,
+  body.light-mode .experience-3d,
+  body.light-mode .skill-card-3d,
+  body.light-mode .project {
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.92));
+    border: 1px solid rgba(0,0,0,0.1);
+    color: var(--text-dark);
+  }
+
+  body.light-mode .muted {
+    color: rgba(30,41,59,0.72);
+  }
+
+  /* floating subtle blobs */
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter: blur(40px);
+    opacity:0.45;
+    pointer-events:none;
+    z-index:0;
+    transform: translate3d(0,0,0);
+    mix-blend-mode: screen;
+    transition: opacity 0.5s ease;
+  }
+  
+  .blob.b1{ width:420px; height:420px; left:-120px; top:-90px; background: linear-gradient(135deg,var(--accent1), rgba(124,58,237,0.35)); }
+  .blob.b2{ width:360px; height:360px; right:-100px; bottom:-80px; background: linear-gradient(135deg,var(--accent2), rgba(6,182,212,0.35)); }
+  .blob.b3{ width:260px; height:260px; left:10%; bottom:10%; background: linear-gradient(135deg,var(--accent3), rgba(249,115,22,0.28)); }
+
+  body.light-mode .blob {
+    opacity: 0.25;
+  }
+
+  /* Navbar */
+  nav {
+    backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    z-index: 40;
+    transition: all 0.3s ease;
+  }
+
+  body.light-mode nav {
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand img {
+    width:38px;
+    height:38px;
+    border-radius:9999px;
+    border:2px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 18px rgba(2,6,23,0.6);
+    transition: transform 0.3s ease;
+  }
+
+  .brand:hover img {
+    transform: rotate(5deg) scale(1.05);
+  }
+
+  /* Hero box */
+  .hero {
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 80px 20px;
+    z-index:10;
+    position:relative;
+  }
+
+  .hero-card{
+    max-width:960px;
+    width:100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    border: 1px solid rgba(255,255,255,0.04);
+    position:relative;
+    overflow:hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-card:hover {
+    transform: translateY(-5px) scale(1.005);
+    box-shadow: 0 20px 40px rgba(2,6,23,0.8);
+  }
+
+  .title-large {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight:700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  body.light-mode .title-large {
+    color: var(--text-dark);
+  }
+
+  .subtle {
+    color: rgba(230,238,248,0.8);
+  }
+
+  body.light-mode .subtle {
+    color: rgba(30,41,59,0.8);
+  }
+
+  /* decorative dig lines */
+  .dig-lines {
+    position:absolute;
+    left:-40px;
+    top: -30px;
+    width:180%;
+    height:200%;
+    pointer-events:none;
+    opacity:0.06;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px, 60px 60px;
+    transform: rotate(-6deg);
+  }
+
+  body.light-mode .dig-lines {
+    background-image:
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+  }
+
+  /* reveal on scroll base - ONE WAY ANIMATION */
+  .reveal { 
+    opacity:0; 
+    transform: translateY(30px) scale(0.98); 
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                opacity 0.8s ease;
+  }
+  .reveal.show { 
+    opacity:1; 
+    transform: translateY(0) scale(1); 
+  }
+
+  /* section containers */
+  section.wrap {
+    max-width:1100px;
+    margin: 80px auto;
+    padding: 36px 20px;
+    z-index:10;
+    position: relative;
+  }
+
+  /* Enhanced 3D Cards for all sections */
+  .section-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    will-change: transform;
+  }
+
+  .experience-3d {
+    transform: translateZ(0);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .experience-3d:hover {
+    transform: translateY(-10px) translateZ(20px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .projects-list .project {
+    transform: translateZ(0);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .projects-list .project:hover {
+    transform: translateY(-10px) translateZ(20px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .muted { color: rgba(230,238,248,0.72); font-size:0.98rem; }
+
+  footer { 
+    padding: 36px 20px; 
+    text-align:center; 
+    color: rgba(230,238,248,0.6);
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  body.light-mode footer {
+    color: rgba(30,41,59,0.6);
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* small sticky name (when scrolled) */
+  .sticky-mini {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+    padding:8px 12px;
+    border-radius:9999px;
+    border:1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+    z-index:50;
+    transform: translateY(-8px) scale(0.98);
+    opacity:0;
+    transition: opacity .45s ease, transform .45s ease;
+    cursor: pointer;
+  }
+
+  .sticky-mini.show { opacity:1; transform: translateY(0) scale(1); }
+
+  body.light-mode .sticky-mini {
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+    border:1px solid rgba(0,0,0,0.1);
+  }
+
+  /* ================== ENHANCED 3D BUTTONS ================== */
+  .btn-3d {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 500px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+      0 10px 20px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    z-index: 1;
+  }
+
+  .btn-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+    background-size: 300% 300%;
+    z-index: -1;
+    border-radius: 50px;
+    animation: gradientShift 3s ease infinite;
+    opacity: 1;
+  }
+
+  .btn-3d::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border-radius: 48px;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-3d:hover {
+    transform: translateY(-5px) scale(1.05) rotateX(10deg);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.3),
+      0 0 30px rgba(124, 58, 237, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-3d:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 
+      0 5px 15px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.1s ease;
+  }
+
+  .btn-3d span {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, #ffffff, #e6eef8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Secondary button style */
+  .btn-3d-secondary {
+    background: transparent;
+    border: 2px solid rgba(124, 58, 237, 0.5);
+  }
+
+  .btn-3d-secondary::before {
+    background: transparent;
+    animation: none;
+  }
+
+  .btn-3d-secondary:hover {
+    border-color: var(--accent1);
+    background: rgba(124, 58, 237, 0.1);
+  }
+
+  /* ================== SKILLS 3D CARDS ================== */
+  .skill-card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: center center;
+    will-change: transform;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .skill-card-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+    z-index: 1;
+  }
+
+  .skill-card-3d:hover {
+    transform: 
+      rotateY(8deg) 
+      rotateX(4deg) 
+      translateY(-12px) 
+      translateZ(20px);
+    box-shadow: 
+      0 25px 50px rgba(2, 6, 23, 0.8),
+      0 0 80px rgba(124, 58, 237, 0.15),
+      0 0 120px rgba(6, 182, 212, 0.1);
+    z-index: 20;
+  }
+
+  /* Different 3D effects for each skill category */
+  .skill-card-3d.backend:hover {
+    transform: 
+      rotateY(10deg) 
+      rotateX(-3deg) 
+      translateY(-15px) 
+      translateZ(25px);
+    box-shadow: 
+      0 30px 60px rgba(124, 58, 237, 0.3),
+      0 0 100px rgba(124, 58, 237, 0.2);
+  }
+
+  .skill-card-3d.database:hover {
+    transform: 
+      rotateY(-8deg) 
+      rotateX(5deg) 
+      translateY(-15px) 
+      translateZ(25px);
+    box-shadow: 
+      0 30px 60px rgba(6, 182, 212, 0.3),
+      0 0 100px rgba(6, 182, 212, 0.2);
+  }
+
+  .skill-card-3d.cloud:hover {
+    transform: 
+      rotateY(5deg) 
+      rotateX(8deg) 
+      translateY(-15px) 
+      translateZ(25px);
+    box-shadow: 
+      0 30px 60px rgba(249, 115, 22, 0.3),
+      0 0 100px rgba(249, 115, 22, 0.2);
+  }
+
+  .skill-card-3d.frontend:hover {
+    transform: 
+      rotateY(-10deg) 
+      rotateX(2deg) 
+      translateY(-15px) 
+      translateZ(25px);
+    box-shadow: 
+      0 30px 60px rgba(124, 58, 237, 0.25),
+      0 0 100px rgba(124, 58, 237, 0.15);
+  }
+
+  .skill-card-3d.ai:hover {
+    transform: 
+      rotateY(12deg) 
+      rotateX(-5deg) 
+      translateY(-15px) 
+      translateZ(25px);
+    box-shadow: 
+      0 30px 60px rgba(6, 182, 212, 0.25),
+      0 0 100px rgba(6, 182, 212, 0.15);
+  }
+
+  /* Skill badges with 3D effect */
+  .skill-badge-3d {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .skill-badge-3d:hover {
+    transform: translateY(-3px) translateZ(10px) scale(1.05);
+    box-shadow: 
+      0 8px 16px rgba(0, 0, 0, 0.2),
+      0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  /* ================== SCROLL NAVIGATION RAIL ================== */
+  .scroll-rail {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+  }
+
+  .rail-line {
+    width: 2px;
+    height: 200px;
+    background: linear-gradient(to bottom, 
+      rgba(124, 58, 237, 0.3), 
+      rgba(6, 182, 212, 0.3), 
+      rgba(249, 115, 22, 0.3));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rail-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+      var(--accent1), 
+      var(--accent2), 
+      var(--accent3));
+    transform: translateY(-100%);
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .rail-dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .rail-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .rail-dot:hover {
+    transform: scale(1.5);
+    background: rgba(255, 255,255, 0.8);
+  }
+
+  .rail-dot.active {
+    transform: scale(1.5);
+    background: var(--accent1);
+    box-shadow: 0 0 15px var(--accent1);
+  }
+
+  .rail-dot::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .rail-dot:hover::after {
+    opacity: 1;
+  }
+
+  body.light-mode .rail-dot {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  body.light-mode .rail-dot:hover {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  /* ================== PARALLAX BACKGROUND LAYERS ================== */
+  .parallax-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .parallax-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .layer-1 {
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 20%);
+    transform: translateZ(-200px) scale(3);
+  }
+
+  .layer-2 {
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px);
+    transform: translateZ(-100px) scale(2);
+  }
+
+  /* ================== SCROLL PROGRESS INDICATOR ================== */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(to right, var(--accent1), var(--accent2), var(--accent3));
+    z-index: 1000;
+    transition: width 0.1s ease;
+  }
+
+  /* ================== FLOATING ELEMENTS ================== */
+  .floating-element {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .floating-element:nth-child(2n) {
+    animation-delay: 2s;
+  }
+
+  .floating-element:nth-child(3n) {
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* ===== Social Icon Buttons ===== */
+  .social-icons {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .social-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+
+  .social-icon:hover {
+    transform: translateY(-4px) scale(1.1);
+    background: var(--accent1);
+    box-shadow: 0 12px 30px rgba(124,58,237,0.6);
+  }
+
+  /* Individual brand hover colors (optional override) */
+  .social-icon.github:hover {
+    background: #24292e;
+  }
+
+  .social-icon.linkedin:hover {
+    background: #0a66c2;
+  }
+
+  .social-icon.instagram:hover {
+    background: #e4405f;
+  }
+
+  /* ====== NEW FEATURES ====== */
+
+  /* Back to Top Button */
+  .back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+    border: none;
+    outline: none;
+  }
+
+  .back-to-top.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.6);
+  }
+
+  /* Particle Background */
+  .particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+    }
+    100% {
+      transform: translateY(-100px) rotate(360deg);
+    }
+  }
+
+  /* Loader */
+  .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+
+  .loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loader-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    border-top: 4px solid var(--accent1);
+    border-right: 4px solid var(--accent2);
+    border-bottom: 4px solid var(--accent3);
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Enhanced Typing Effect */
+  .typing-effect {
+    display: inline-block;
+    position: relative;
+  }
+
+  .typing-effect::after {
+    content: '|';
+    position: absolute;
+    right: -8px;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Project Tech Stack Tags */
+  .tech-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: rgba(230,238,248,0.9);
+    margin: 4px 4px 4px 0;
+  }
+
+  body.light-mode .tech-tag {
+    background: rgba(124, 58, 237, 0.08);
+    color: rgba(30,41,59,0.9);
+  }
+
+  /* Print Button */
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent4), var(--accent2));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    border: none;
+    outline: none;
+  }
+
+  .print-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  /* Education Card Styles */
+  .education-card {
+    transform: translateZ(0);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .education-card:hover {
+    transform: translateY(-10px) translateZ(20px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .education-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent4), var(--accent2));
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .scroll-rail {
+      right: 15px;
+    }
+    
+    .rail-dot::after {
+      display: none;
+    }
+    
+    .btn-3d {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    .hero-card {
+      padding: 24px;
+    }
+
+    nav .flex.items-center.gap-4 a {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+    }
+
+    .back-to-top,
+    .print-btn {
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+    }
+
+    .print-btn {
+      left: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .social-icon {
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+
+    .skill-card-3d {
+      padding: 16px;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .scroll-rail,
+    .back-to-top,
+    .print-btn,
+    .social-icons,
+    .btn-3d,
+    nav {
+      display: none !important;
+    }
+
+    body {
+      background: white !important;
+      color: black !important;
+    }
+
+    .hero-card,
+    .experience-3d,
+    .skill-card-3d,
+    .project {
+      break-inside: avoid;
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+    }
+  }
+
+  /* ===== Rajasthani Skills Theme ===== */
+.skills-section {
+  background: linear-gradient(180deg, #fff7f0, #ffffff);
+}
+
+.skill-card {
+  /*background: #ffffff;*/
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(128, 0, 0, 0.15);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Rajasthani border accent */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(45deg, #7b1e1e, #f4a261, #1d3557);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px rgba(123, 30, 30, 0.25);
+}
+
+/* Headings */
+.skill-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #7b1e1e;
+  margin-bottom: 12px;
+}
+
+/* Skill text */
+.skill-card span {
+  display: inline-block;
+  margin: 6px 10px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Category color accents */
+.skill-dotnet h3 { color: #512da8; }
+.skill-frontend h3 { color: #e76f51; }
+.skill-tools h3 { color: #1d3557; }
+
+/* 🌞 Light Mode */
+:root {
+  --card-bg: #ffffff;
+  --text-color: #1f2937;
+  --border-color: #e5e7eb;
+}
+
+/* 🌙 Dark Mode */
+body.dark {
+  --card-bg: #111827;
+  --text-color: #f9fafb;
+  --border-color: #374151;
+}
+
+/* ================== LIGHT MODE SKILL CARD FIXES ================== */
+body.light-mode .skill-card-3d {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.92)) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+body.light-mode .skill-card-3d h3 {
+  color: var(--text-dark) !important;
+}
+
+body.light-mode .skill-badge-3d {
+  color: var(--text-dark) !important;
+  background: rgba(100, 116, 139, 0.1) !important;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Category-specific badge colors for light mode */
+body.light-mode .backend .skill-badge-3d {
+  background: rgba(124, 58, 237, 0.1) !important;
+  color: #5b21b6 !important;
+}
+
+body.light-mode .database .skill-badge-3d {
+  background: rgba(6, 182, 212, 0.1) !important;
+  color: #0e7490 !important;
+}
+
+body.light-mode .cloud .skill-badge-3d {
+  background: rgba(249, 115, 22, 0.1) !important;
+  color: #c2410c !important;
+}
+
+body.light-mode .frontend .skill-badge-3d {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #1d4ed8 !important;
+}
+
+body.light-mode .ai .skill-badge-3d {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: #7c3aed !important;
+}
+
+/* ================== COMPREHENSIVE LIGHT MODE FIX ================== */
+
+/* Fix for experience and education sections in light mode */
+body.light-mode .experience-3d,
+body.light-mode .education-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.92)) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+/* Fix all text colors in experience/education */
+body.light-mode .experience-3d *,
+body.light-mode .education-card * {
+  color: var(--text-dark) !important;
+}
+
+/* Keep icon colors in light mode */
+body.light-mode .experience-3d i,
+body.light-mode .education-card i {
+  color: inherit !important;
+}
+
+/* Fix border-left colors */
+body.light-mode .border-l-4.border-purple-500 {
+  border-left-color: rgba(124, 58, 237, 0.3) !important;
+}
+
+body.light-mode .border-l-4.border-teal-500 {
+  border-left-color: rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Fix badge backgrounds */
+body.light-mode .bg-purple-500\/20,
+body.light-mode .bg-teal-500\/20,
+body.light-mode .bg-emerald-500\/20 {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+/* Fix low opacity text elements */
+body.light-mode .text-gray-200,
+body.light-mode .text-gray-300 {
+  color: rgba(30, 41, 59, 0.9) !important;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Parallax background layers -->
+  <div class="parallax-bg" id="parallaxBg">
+    <div class="parallax-layer layer-1"></div>
+    <div class="parallax-layer layer-2"></div>
+  </div>
+
+  <!-- Particle Container -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- floating subtle blobs -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- Floating elements -->
+  <div class="floating-element" style="top: 20%; left: 5%; width: 30px; height: 30px; background: rgba(124, 58, 237, 0.2); border-radius: 50%;"></div>
+  <div class="floating-element" style="top: 60%; right: 10%; width: 40px; height: 40px; background: rgba(6, 182, 212, 0.15); border-radius: 10px;"></div>
+  <div class="floating-element" style="top: 80%; left: 15%; width: 25px; height: 25px; background: rgba(249, 115, 22, 0.2); border-radius: 50%;"></div>
+  <div class="floating-element" style="top: 40%; right: 15%; width: 35px; height: 35px; background: rgba(124, 58, 237, 0.1); border-radius: 8px;"></div>
+
+  <!-- Scroll navigation rail -->
+  <div class="scroll-rail" id="scrollRail">
+    <div class="rail-line" id="railLine"></div>
+    <div class="rail-dots">
+      <div class="rail-dot active" data-label="Hero" data-section="hero"></div>
+      <div class="rail-dot" data-label="Experience" data-section="experience"></div>
+      <div class="rail-dot" data-label="Education" data-section="education"></div>
+      <div class="rail-dot" data-label="Skills" data-section="skills"></div>
+      <div class="rail-dot" data-label="Projects" data-section="projects"></div>
+      <div class="rail-dot" data-label="Contact" data-section="contact"></div>
+    </div>
+  </div>
+
+  <!-- small sticky name that appears when scrolling -->
+  <div class="sticky-mini" id="stickyMini" aria-hidden="true">
+    <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="avatar" style="width:34px;height:34px;border-radius:9999px;">
+    <div style="font-weight:700">Dev</div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Print Button -->
+  <button class="print-btn" id="printBtn" aria-label="Print resume">
+    <i class="fas fa-print"></i>
+  </button>
+
+  <!-- NAV / top bar -->
+  <nav class="w-full fixed top-0 left-0 py-4">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <div class="brand">
+        <!-- small avatar + Dev only in the nav -->
+        <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="avatar" />
+        <div style="font-weight:800; font-size:18px; color: #fff;">Dev</div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a class="muted hidden sm:inline hover:text-white transition-colors duration-300" href="#experience">EXPERIENCE</a>
+        <a class="muted hidden sm:inline hover:text-white transition-colors duration-300" href="#education">EDUCATION</a>
+        <a class="muted hidden sm:inline hover:text-white transition-colors duration-300" href="#skills">SKILLS</a>
+        <a class="muted hidden sm:inline hover:text-white transition-colors duration-300" href="#projects">PROJECTS</a>
+        <a class="muted hidden sm:inline hover:text-white transition-colors duration-300" href="#contact">CONTACT</a>
+        <button id="themeToggle" class="btn-3d-secondary" style="padding: 8px 16px; font-size: 14px;">
+          <span><i class="fas fa-moon mr-2"></i>Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="hero" id="hero">
+    <div class="hero-card reveal section-3d" data-index="0" role="region" aria-label="Introduction">
+      <div class="dig-lines" aria-hidden="true"></div>
+
+      <div style="display:flex; align-items:center; gap:20px; margin-bottom:12px;">
+        <div style="width:72px;height:72px;border-radius:14px; overflow:hidden; flex-shrink:0; box-shadow:0 8px 24px rgba(2,6,23,0.5); transition: transform 0.3s ease;">
+          <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="Dev avatar" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div>
+          <div class="title-large">Dev</div>
+          <div class="muted">Cloud-Ready .NET Developer • APIs • DevOps</div>
+        </div>
+      </div>
+
+      <div class="mt-6 reveal" data-index="1">
+        <p style="font-size:18px; line-height:1.6;" class="subtle">
+          I design and build scalable <strong>full-stack applications</strong> using <strong>.NET / C#</strong> and modern frontend technologies. I develop secure, high-performance APIs, automate workflows with <strong>Node.js</strong> services and cron jobs, and deploy cloud-native solutions using <strong>Docker</strong> &amp; <strong>Kubernetes</strong>. I optimize data pipelines with <strong>PostgreSQL</strong> and <strong>SQL Server</strong> to deliver reliable, production-ready systems.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3 reveal" data-index="2">
+        <a class="btn-3d" href="#projects" style="padding: 14px 28px;">
+          <span><i class="fas fa-rocket mr-2"></i>View Projects</span>
+        </a>
+        <a class="btn-3d-secondary" href="#contact" style="padding: 14px 28px;">
+          <span><i class="fas fa-envelope mr-2"></i>Contact Me</span>
+        </a>
+        <a class="btn-3d-secondary" href="https://github.com/devensharma012" target="_blank" style="padding: 14px 28px;">
+          <span><i class="fab fa-github mr-2"></i>GitHub</span>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 reveal" data-index="3">
+        <div class="text-center">
+          <div class="text-2xl font-bold" style="color: var(--accent1);">3+</div>
+          <div class="muted text-sm">Years Experience</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold" style="color: var(--accent2);">50+</div>
+          <div class="muted text-sm">Projects Completed</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold" style="color: var(--accent3);">99.9%</div>
+          <div class="muted text-sm">API Uptime</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold" style="color: var(--accent4);">24/7</div>
+          <div class="muted text-sm">Support</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- EXPERIENCE -->
+<section class="wrap" id="experience">
+  <div class="reveal once" data-index="13">
+    <h2 class="text-3xl font-extrabold mb-10 text-white drop-shadow-md flex items-center gap-3">
+      <i class="fas fa-briefcase" style="color: var(--accent1);"></i>
+      Professional Experience
+    </h2>
+
+    <div class="space-y-10">
+      <!-- Job 1 -->
+      <div class="experience-3d reveal" data-index="14">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6 gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="timeline-dot" style="background: var(--accent1);"></span>
+              <span class="text-sm font-semibold text-gray-300 bg-purple-500/20 px-3 py-1 rounded-full">
+                <i class="far fa-calendar mr-1"></i>03/2023 — 06/2024
+              </span>
+              <span class="text-sm font-semibold text-gray-300 bg-purple-500/20 px-3 py-1 rounded-full">
+                <i class="fas fa-map-marker-alt mr-1"></i>Remote
+              </span>
+            </div>
+            
+            <h3 class="job-title">Software Developer</h3>
+            <span class="company-name">Sofyrus Technology</span>
+          </div>
+          
+          <div class="text-5xl opacity-20" style="color: var(--accent1);">
+            <i class="fas fa-building"></i>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-tasks mr-2" style="color: var(--accent1);"></i>
+            Key Responsibilities & Achievements
+          </h4>
+          
+          <ul class="achievement-list text-gray-200">
+            <li>Developed REST APIs using .NET Core & C# with high performance and scalability</li>
+            <li>Built stored procedure–based APIs using SQL Server with optimized query execution</li>
+            <li>Created Redis-cached endpoints reducing response times by 40%</li>
+            <li>Implemented API Gateway routing and service mapping for microservices architecture</li>
+            <li>Designed and documented APIs for Ecsion Framework with comprehensive Swagger documentation</li>
+            <li>Led Travel Management backend development, SQL Server operations, and API creation</li>
+          </ul>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-700">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-code mr-2" style="color: var(--accent1);"></i>
+            Technologies Used
+          </h4>
+          <div class="flex flex-wrap">
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">.NET Core</span>
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">C#</span>
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">REST API</span>
+            <span class="tech-badge" style="background: rgba(108, 117, 125, 0.2); color: #ced4da;">SQL Server</span>
+            <span class="tech-badge" style="background: rgba(220, 38, 38, 0.2); color: #fca5a5;">Redis</span>
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">API Gateway</span>
+            <span class="tech-badge" style="background: rgba(30, 64, 175, 0.2); color: #93c5fd;">Swagger</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="experience-3d reveal" data-index="15">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6 gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="timeline-dot" style="background: var(--accent2);"></span>
+              <span class="text-sm font-semibold text-gray-300 bg-teal-500/20 px-3 py-1 rounded-full">
+                <i class="far fa-calendar mr-1"></i>07/2024 — Present
+              </span>
+              <span class="text-sm font-semibold text-gray-300 bg-teal-500/20 px-3 py-1 rounded-full">
+                <i class="fas fa-map-marker-alt mr-1"></i>Remote
+              </span>
+            </div>
+            
+            <h3 class="job-title">Software Developer</h3>
+            <span class="company-name">Ecsion Inc</span>
+          </div>
+          
+          <div class="text-5xl opacity-20" style="color: var(--accent2);">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-tasks mr-2" style="color: var(--accent2);"></i>
+            Key Responsibilities & Achievements
+          </h4>
+          
+          <ul class="achievement-list text-gray-200">
+            <li>Developing REST APIs using .NET Core & C# for high-traffic applications</li>
+            <li>Building stored procedure-based APIs using PostgreSQL & MySQL with JSON support</li>
+            <li>Created Redis-cached endpoints improving data retrieval by 60%</li>
+            <li>Implemented API Gateway routing and service mapping for distributed systems</li>
+            <li>Built modules for Posting Tool, CRM Marketing App, and Wedding website platforms</li>
+            <li>Implemented CI/CD pipelines using GitHub Actions reducing deployment time by 70%</li>
+            <li>Collaborated with backend, frontend, and DevOps teams in Agile environment</li>
+          </ul>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-700">
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-code mr-2" style="color: var(--accent2);"></i>
+            Technologies Used
+          </h4>
+          <div class="flex flex-wrap">
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">.NET Core</span>
+            <span class="tech-badge" style="background: rgba(124, 58, 237, 0.2); color: #d8b4fe;">C#</span>
+            <span class="tech-badge" style="background: rgba(6, 182, 212, 0.2); color: #a5f3fc;">PostgreSQL</span>
+            <span class="tech-badge" style="background: rgba(6, 182, 212, 0.2); color: #a5f3fc;">MySQL</span>
+            <span class="tech-badge" style="background: rgba(220, 38, 38, 0.2); color: #fca5a5;">Redis</span>
+            <span class="tech-badge" style="background: rgba(30, 64, 175, 0.2); color: #93c5fd;">Docker</span>
+            <span class="tech-badge" style="background: rgba(30, 64, 175, 0.2); color: #93c5fd;">Kubernetes</span>
+            <span class="tech-badge" style="background: rgba(30, 64, 175, 0.2); color: #93c5fd;">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- EDUCATION SECTION - NEW -->
+  <section class="wrap" id="education">
+    <div class="reveal" data-index="16">
+      <h2 class="text-3xl font-extrabold mb-8 text-white drop-shadow-md flex items-center gap-3">
+        <i class="fas fa-graduation-cap" style="color: var(--accent4);"></i>
+        Education
+      </h2>
+      
+      <div class="space-y-6">
+        <!-- Education 1 -->
+        <div class="education-card reveal section-3d" data-index="17">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fas fa-university" style="color: var(--accent4);"></i>
+                Bachelor of Technology in Computer Science
+              </h3>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="text-sm text-gray-300 bg-emerald-500/20 px-3 py-1 rounded-full">
+                  <i class="far fa-calendar mr-1"></i>2019 — 2023
+                </span>
+                <span class="text-sm text-gray-300 bg-emerald-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-map-marker-alt mr-1"></i>XYZ University
+                </span>
+                <span class="text-sm text-gray-300 bg-emerald-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-star mr-1"></i>CGPA: 8.5/10
+                </span>
+              </div>
+            </div>
+            <div class="text-4xl opacity-20" style="color: var(--accent4);">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+          </div>
+          
+          <p class="mt-4 text-gray-200">
+            Completed comprehensive coursework in Data Structures, Algorithms, Database Management Systems, 
+            Software Engineering, Web Technologies, and Computer Networks. Actively participated in coding 
+            competitions and technical workshops.
+          </p>
+          
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tech-tag">Data Structures</span>
+            <span class="tech-tag">Algorithms</span>
+            <span class="tech-tag">DBMS</span>
+            <span class="tech-tag">Software Engineering</span>
+            <span class="tech-tag">Web Technologies</span>
+          </div>
+        </div>
+        
+        <!-- Education 2 -->
+        <div class="education-card reveal section-3d" data-index="18">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fas fa-certificate" style="color: var(--accent2);"></i>
+                AWS Certified Solutions Architect
+              </h3>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="text-sm text-gray-300 bg-teal-500/20 px-3 py-1 rounded-full">
+                  <i class="far fa-calendar mr-1"></i>2023
+                </span>
+                <span class="text-sm text-gray-300 bg-teal-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-map-marker-alt mr-1"></i>Amazon Web Services
+                </span>
+                <span class="text-sm text-gray-300 bg-teal-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-award mr-1"></i>Certification
+                </span>
+              </div>
+            </div>
+            <div class="text-4xl opacity-20" style="color: var(--accent2);">
+              <i class="fab fa-aws"></i>
+            </div>
+          </div>
+          
+          <p class="mt-4 text-gray-200">
+            Earned AWS Solutions Architect certification demonstrating expertise in designing distributed 
+            systems on AWS. Gained practical knowledge in EC2, S3, VPC, IAM, RDS, Lambda, and other AWS services.
+          </p>
+          
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tech-tag">AWS EC2</span>
+            <span class="tech-tag">AWS S3</span>
+            <span class="tech-tag">AWS Lambda</span>
+            <span class="tech-tag">Cloud Architecture</span>
+            <span class="tech-tag">DevOps</span>
+          </div>
+        </div>
+        
+        <!-- Education 3 -->
+        <div class="education-card reveal section-3d" data-index="19">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fas fa-code" style="color: var(--accent1);"></i>
+                Full Stack Web Development Bootcamp
+              </h3>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="text-sm text-gray-300 bg-purple-500/20 px-3 py-1 rounded-full">
+                  <i class="far fa-calendar mr-1"></i>2022
+                </span>
+                <span class="text-sm text-gray-300 bg-purple-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-map-marker-alt mr-1"></i>Online Platform
+                </span>
+                <span class="text-sm text-gray-300 bg-purple-500/20 px-3 py-1 rounded-full">
+                  <i class="fas fa-clock mr-1"></i>6 Months
+                </span>
+              </div>
+            </div>
+            <div class="text-4xl opacity-20" style="color: var(--accent1);">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+          </div>
+          
+          <p class="mt-4 text-gray-200">
+            Intensive bootcamp covering modern web development technologies including React, Node.js, 
+            MongoDB, and deployment strategies. Built multiple full-stack applications with industry best practices.
+          </p>
+          
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="wrap max-w-5xl mx-auto mt-20" id="skills">
+    <div class="reveal" data-index="20">
+      <h2 class="text-3xl font-extrabold mb-8 text-white drop-shadow-md flex items-center gap-3">
+        <i class="fas fa-tools" style="color: var(--accent3);"></i>
+        Skills
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- .Net Core -->
+      <div class="skill-card-3d backend bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="21">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-server" style="color: var(--accent1);"></i>.NET Core
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">.NET Core</span>
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">C#</span>
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">Web API</span>
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">Unit Testing</span>
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">Microservices</span>
+          <span class="skill-badge-3d bg-purple-200/30 text-purple-100 px-3 py-2 rounded-full text-sm">Minimal APIs</span>
+        </div>
+      </div>
+
+      <!-- Databases -->
+      <div class="skill-card-3d database bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="22">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-database" style="color: var(--accent2);"></i>Databases
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-teal-200/30 text-teal-100 px-3 py-2 rounded-full text-sm">PostgreSQL</span>
+          <span class="skill-badge-3d bg-teal-200/30 text-teal-100 px-3 py-2 rounded-full text-sm">SQL Server</span>
+          <span class="skill-badge-3d bg-teal-200/30 text-teal-100 px-3 py-2 rounded-full text-sm">MySQL</span>
+          <span class="skill-badge-3d bg-teal-200/30 text-teal-100 px-3 py-2 rounded-full text-sm">NoSQL</span>
+          <span class="skill-badge-3d bg-teal-200/30 text-teal-100 px-3 py-2 rounded-full text-sm">Redis</span>
+        </div>
+      </div>
+
+      <!-- Cloud & DevOps -->
+      <div class="skill-card-3d cloud bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="23">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-cloud" style="color: var(--accent3);"></i>Cloud & DevOps
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-orange-200/30 text-orange-100 px-3 py-2 rounded-full text-sm">Docker</span>
+          <span class="skill-badge-3d bg-orange-200/30 text-orange-100 px-3 py-2 rounded-full text-sm">Kubernetes</span>
+          <span class="skill-badge-3d bg-orange-200/30 text-orange-100 px-3 py-2 rounded-full text-sm">AWS & Azure</span>
+          <span class="skill-badge-3d bg-orange-200/30 text-orange-100 px-3 py-2 rounded-full text-sm">GitHub Actions</span>
+          <span class="skill-badge-3d bg-orange-200/30 text-orange-100 px-3 py-2 rounded-full text-sm">CI/CD</span>
+        </div>
+      </div>
+
+      <!-- Frontend & Tools -->
+      <div class="skill-card-3d frontend bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="24">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-code" style="color: var(--accent1);"></i>Frontend & Tools
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">JavaScript</span>
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">Angular</span>
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">HTML5</span>
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">CSS3</span>
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">Node.js</span>
+          <span class="skill-badge-3d bg-white/20 text-white px-3 py-2 rounded-full text-sm">Tailwind</span>
+        </div>
+      </div>
+
+      <!-- AI / ML -->
+      <div class="skill-card-3d ai bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="25">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-robot" style="color: var(--accent2);"></i>AI / Machine Learning
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-teal-100/30 text-teal-100 px-3 py-2 rounded-full text-sm">Python</span>
+          <span class="skill-badge-3d bg-teal-100/30 text-teal-100 px-3 py-2 rounded-full text-sm">Prompt Engineering</span>
+          <span class="skill-badge-3d bg-teal-100/30 text-teal-100 px-3 py-2 rounded-full text-sm">ML Deployment</span>
+          <span class="skill-badge-3d bg-teal-100/30 text-teal-100 px-3 py-2 rounded-full text-sm">OpenAI API</span>
+          <span class="skill-badge-3d bg-teal-100/30 text-teal-100 px-3 py-2 rounded-full text-sm">TensorFlow</span>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="skill-card-3d bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-md transition transform reveal" data-index="26">
+        <h3 class="skill-title font-bold mb-4 flex items-center gap-2">
+          <i class="fas fa-users" style="color: var(--accent4);"></i>Soft Skills
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-badge-3d bg-emerald-100/30 text-emerald-100 px-3 py-2 rounded-full text-sm">Team Leadership</span>
+          <span class="skill-badge-3d bg-emerald-100/30 text-emerald-100 px-3 py-2 rounded-full text-sm">Problem Solving</span>
+          <span class="skill-badge-3d bg-emerald-100/30 text-emerald-100 px-3 py-2 rounded-full text-sm">Communication</span>
+          <span class="skill-badge-3d bg-emerald-100/30 text-emerald-100 px-3 py-2 rounded-full text-sm">Agile/Scrum</span>
+          <span class="skill-badge-3d bg-emerald-100/30 text-emerald-100 px-3 py-2 rounded-full text-sm">Project Management</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="wrap" id="projects" aria-labelledby="projectsTitle">
+    <div class="reveal" data-index="27">
+      <h2 id="projectsTitle" style="font-size:28px;font-weight:800;margin-bottom:12px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-project-diagram" style="color: var(--accent1);"></i>
+        Selected Projects
+      </h2>
+    </div>
+
+    <div class="projects-list mt-8 space-y-6">
+      <div class="project reveal section-3d" data-index="28">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+          <div style="flex: 1;">
+            <h3 style="margin:0;font-weight:700;color:#fff;font-size:20px;">.NET API Gateway + Microservices</h3>
+            <p class="muted" style="margin:10px 0 0; line-height:1.6;">
+              A comprehensive API Gateway solution built with .NET 8 that routes requests to various microservices. Features include JWT authentication, rate limiting, request/response transformation, and centralized logging.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-tag">.NET 8</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">JWT Auth</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-3d" href="#" style="padding:10px 20px;font-size:14px;">
+              <span><i class="fab fa-github mr-2"></i>Repo →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal section-3d" data-index="29">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+          <div style="flex: 1;">
+            <h3 style="margin:0;font-weight:700;color:#fff;font-size:20px;">Node.js Cron + .NET API Integration</h3>
+            <p class="muted" style="margin:10px 0 0; line-height:1.6;">
+              Automated job scheduler system that triggers .NET APIs for data processing and syncs results to PostgreSQL. Includes retry mechanisms, comprehensive logging, and email notifications for job failures.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">.NET Core</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Cron Jobs</span>
+              <span class="tech-tag">Redis Cache</span>
+              <span class="tech-tag">Docker</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-3d" href="#" style="padding:10px 20px;font-size:14px;">
+              <span><i class="fab fa-github mr-2"></i>Repo →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal section-3d" data-index="30">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+          <div style="flex: 1;">
+            <h3 style="margin:0;font-weight:700;color:#fff;font-size:20px;">PostgreSQL JSON Stored Procedures API</h3>
+            <p class="muted" style="margin:10px 0 0; line-height:1.6;">
+              High-performance analytics API executing JSON-based stored procedures for real-time data aggregation. Features include parameter validation, result caching, and comprehensive API documentation with Swagger.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">.NET 7</span>
+              <span class="tech-tag">JSON</span>
+              <span class="tech-tag">Stored Procedures</span>
+              <span class="tech-tag">Swagger</span>
+              <span class="tech-tag">Dapper</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-3d" href="#" style="padding:10px 20px;font-size:14px;">
+              <span><i class="fab fa-github mr-2"></i>Repo →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap" id="contact">
+    <div class="reveal section-3d" data-index="31">
+      <h2 style="font-size:28px;font-weight:800;margin-bottom:12px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-envelope" style="color: var(--accent2);"></i>
+        Contact
+      </h2>
+
+      <p class="muted mb-6">
+        Ready to bring your project to life? Let's connect and discuss how we can work together.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4" style="color: #fff;">Get in Touch</h3>
+          
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+                <i class="fas fa-envelope" style="color: var(--accent1);"></i>
+              </div>
+              <div>
+                <p class="muted text-sm">Email</p>
+                <a href="mailto:devensharma012@gmail.com" class="text-white hover:text-purple-300 transition-colors duration-300">
+                  devensharma012@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-teal-500/20 flex items-center justify-center">
+                <i class="fas fa-map-marker-alt" style="color: var(--accent2);"></i>
+              </div>
+              <div>
+                <p class="muted text-sm">Location</p>
+                <p class="text-white">Remote • Available Worldwide</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
+                <i class="fas fa-clock" style="color: var(--accent3);"></i>
+              </div>
+              <div>
+                <p class="muted text-sm">Response Time</p>
+                <p class="text-white">Within 24 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4" style="color: #fff;">Connect With Me</h3>
+          
+          <!-- Social Icons -->
+          <div class="social-icons">
+            <!-- GitHub -->
+            <a
+              href="https://github.com/devensharma012"
+              target="_blank"
+              class="social-icon github"
+              aria-label="GitHub"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/deven-sharma-8117891a4/"
+              target="_blank"
+              class="social-icon linkedin"
+              aria-label="LinkedIn"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <!-- Twitter -->
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              class="social-icon twitter"
+              aria-label="Twitter"
+              style="background: rgba(29, 161, 242, 0.12);"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+
+            <!-- Stack Overflow -->
+            <a
+              href="https://stackoverflow.com"
+              target="_blank"
+              class="social-icon stackoverflow"
+              aria-label="Stack Overflow"
+              style="background: rgba(244, 128, 36, 0.12);"
+            >
+              <i class="fab fa-stack-overflow"></i>
+            </a>
+          </div>
+
+          <div class="mt-8">
+            <a class="btn-3d inline-block" href="mailto:devensharma012@gmail.com" style="padding: 14px 28px;">
+              <span><i class="fas fa-paper-plane mr-2"></i>Send Message</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center">
+        <p class="text-lg mb-2">© <span id="year"></span> Dev — Built with .NET & ❤️</p>
+        <p class="muted text-sm">Full-Stack & Backend Engineer • Cloud Architect • API Specialist</p>
+        <div class="mt-4 flex justify-center gap-4">
+          <a href="mailto:devensharma012@gmail.com" class="text-sm muted hover:text-white transition-colors duration-300">Email</a>
+          <a href="#experience" class="text-sm muted hover:text-white transition-colors duration-300">Experience</a>
+          <a href="#education" class="text-sm muted hover:text-white transition-colors duration-300">Education</a>
+          <a href="#projects" class="text-sm muted hover:text-white transition-colors duration-300">Projects</a>
+          <button onclick="window.print()" class="text-sm muted hover:text-white transition-colors duration-300 cursor-pointer">Print Resume</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Page Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 800);
+  });
+
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Enhanced Theme Toggle
+  const themeBtn = document.getElementById('themeToggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function setTheme(isDark) {
+    if (isDark) {
+      document.body.classList.remove('light-mode');
+      themeBtn.innerHTML = '<span><i class="fas fa-moon mr-2"></i>Light Mode</span>';
+    } else {
+      document.body.classList.add('light-mode');
+      themeBtn.innerHTML = '<span><i class="fas fa-sun mr-2"></i>Dark Mode</span>';
+    }
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const isLightMode = document.body.classList.contains('light-mode');
+    setTheme(isLightMode);
+    localStorage.setItem('theme', isLightMode ? 'dark' : 'light');
+  });
+
+  // Initialize theme
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    setTheme(savedTheme === 'dark');
+  } else {
+    setTheme(prefersDark.matches);
+  }
+
+  // Listen for system theme changes
+  prefersDark.addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      setTheme(e.matches);
+    }
+  });
+
+  // Enhanced reveal on scroll with staggered delays
+  const revealEls = document.querySelectorAll('.reveal');
+  const observerOptions = { 
+    root: null, 
+    rootMargin: "0px", 
+    threshold: 0.1 
+  };
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const idx = Number(el.getAttribute('data-index') || 0);
+        setTimeout(() => {
+          el.classList.add('show');
+        }, idx * 50);
+      }
+    });
+  }, observerOptions);
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Sticky mini header
+  const sticky = document.getElementById('stickyMini');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 220) {
+      sticky.classList.add('show');
+    } else {
+      sticky.classList.remove('show');
+    }
+  });
+
+  sticky.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Enhanced typewriter effect
+  const words = ["Backend Engineer", ".NET • Node.js • Azure", "APIs • Docker • Kubernetes", "Cloud Architect", "Full-Stack Developer"];
+  let wI = 0, cI = 0, deleting = false, isPaused = false;
+  const twEl = document.createElement('span');
+  twEl.className = 'typing-effect';
+  
+  const subtitle = document.querySelector('.hero-card .muted');
+  subtitle.appendChild(twEl);
+
+  function typeLoop() {
+    if (isPaused) return;
+    
+    const current = words[wI];
+    if (!deleting) {
+      cI++;
+      twEl.textContent = current.substring(0, cI);
+      if (cI === current.length) { 
+        deleting = true; 
+        setTimeout(typeLoop, 1500); 
+        return; 
+      }
+    } else {
+      cI--;
+      twEl.textContent = current.substring(0, cI);
+      if (cI === 0) { 
+        deleting = false; 
+        wI = (wI + 1) % words.length; 
+      }
+    }
+    setTimeout(typeLoop, deleting ? 30 : 75);
+  }
+
+  // Pause typing on hover
+  subtitle.addEventListener('mouseenter', () => isPaused = true);
+  subtitle.addEventListener('mouseleave', () => {
+    isPaused = false;
+    typeLoop();
+  });
+
+  typeLoop();
+
+  // Parallax mouse movement
+  const blobs = document.querySelectorAll('.blob');
+  let mouseX = 0, mouseY = 0;
+  let windowWidth = window.innerWidth;
+  let windowHeight = window.innerHeight;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / windowWidth - 0.5;
+    mouseY = e.clientY / windowHeight - 0.5;
+    updateParallax();
+  });
+
+  window.addEventListener('resize', () => {
+    windowWidth = window.innerWidth;
+    windowHeight = window.innerHeight;
+  });
+
+  function updateParallax() {
+    blobs.forEach((b, i) => {
+      const depth = (i + 1) * 6;
+      b.style.transform = `translate3d(${mouseX * depth}px, ${mouseY * depth}px, 0)`;
+    });
+  }
+
+  // Enhanced 3D hover effect for skill cards
+  document.querySelectorAll('.skill-card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateY = ((x - centerX) / centerX) * 4;
+      const rotateX = ((centerY - y) / centerY) * 4;
+      
+      card.style.transform = `
+        rotateY(${rotateY}deg)
+        rotateX(${rotateX}deg)
+        translateZ(10px)
+      `;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+    });
+  });
+
+  // Enhanced scroll navigation system - UPDATED WITH EDUCATION
+  const sections = ['hero', 'experience', 'education', 'skills', 'projects', 'contact'];
+  const railDots = document.querySelectorAll('.rail-dot');
+  const railLine = document.getElementById('railLine');
+  
+  function updateRailNavigation() {
+    const scrollPosition = window.scrollY + window.innerHeight / 3;
+    
+    let currentSection = 'hero';
+    let maxVisible = 0;
+    
+    sections.forEach(section => {
+      const element = document.getElementById(section);
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        const elementTop = rect.top + window.scrollY;
+        const elementBottom = elementTop + rect.height;
+        
+        const visibleHeight = Math.min(elementBottom, scrollPosition) - Math.max(elementTop, scrollPosition - window.innerHeight/2);
+        const visiblePercent = visibleHeight / rect.height;
+        
+        if (visiblePercent > maxVisible) {
+          maxVisible = visiblePercent;
+          currentSection = section;
+        }
+      }
+    });
+    
+    railDots.forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.section === currentSection);
+    });
+    
+    const scrollPercentage = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    railLine.style.setProperty('--scroll-fill', `${scrollPercentage}%`);
+    
+    const afterElement = railLine.querySelector('::after') || railLine;
+    afterElement.style.transform = `translateY(${scrollPercentage - 100}%)`;
+  }
+  
+  // Scroll to section when clicking rail dots
+  railDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const sectionId = dot.dataset.section;
+      const sectionElement = document.getElementById(sectionId);
+      
+      if (sectionElement) {
+        window.scrollTo({
+          top: sectionElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+  
+  // Back to Top Button
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Print functionality
+  document.getElementById('printBtn').addEventListener('click', () => {
+    window.print();
+  });
+
+  // Update scroll progress indicator
+  function updateScrollProgress() {
+    const scrollPercentage = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = `${scrollPercentage}%`;
+  }
+  
+  // Particle system
+  function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 20;
+    
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      
+      const size = Math.random() * 5 + 2;
+      const duration = Math.random() * 10 + 10;
+      const delay = Math.random() * 5;
+      
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.opacity = Math.random() * 0.4 + 0.1;
+      particle.style.animationDuration = `${duration}s`;
+      particle.style.animationDelay = `${delay}s`;
+      
+      particlesContainer.appendChild(particle);
+    }
+  }
+
+  // Enhanced button interactions
+  document.querySelectorAll('.btn-3d, .btn-3d-secondary').forEach(button => {
+    button.addEventListener('mousemove', (e) => {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateY = ((x - centerX) / centerX) * 5;
+      const rotateX = ((centerY - y) / centerY) * 5;
+      
+      button.style.transform = `
+        translateY(-5px) 
+        scale(1.05) 
+        rotateX(${rotateX}deg) 
+        rotateY(${rotateY}deg)
+      `;
+    });
+    
+    button.addEventListener('mouseleave', () => {
+      button.style.transform = 'translateY(0) scale(1) rotateX(0) rotateY(0)';
+    });
+  });
+
+  // Add keyboard navigation for rail dots
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const activeIndex = Array.from(railDots).findIndex(dot => dot.classList.contains('active'));
+      let nextIndex = activeIndex;
+      
+      if (e.key === 'ArrowDown' && activeIndex < railDots.length - 1) {
+        nextIndex = activeIndex + 1;
+      } else if (e.key === 'ArrowUp' && activeIndex > 0) {
+        nextIndex = activeIndex - 1;
+      }
+      
+      if (nextIndex !== activeIndex) {
+        const sectionId = railDots[nextIndex].dataset.section;
+        const sectionElement = document.getElementById(sectionId);
+        
+        if (sectionElement) {
+          window.scrollTo({
+            top: sectionElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      }
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  // Combined scroll event handler
+  window.addEventListener('scroll', () => {
+    updateRailNavigation();
+    updateScrollProgress();
+  });
+  
+  // Initialize
+  updateRailNavigation();
+  updateScrollProgress();
+  createParticles();
+
+  // Add scroll-based 3D effects
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const rate = scrolled * -0.5;
+    
+    document.querySelectorAll('.section-3d').forEach(el => {
+      el.style.transform = `translateZ(${rate}px)`;
+    });
+  });
+</script>
+</body>
+</html>
